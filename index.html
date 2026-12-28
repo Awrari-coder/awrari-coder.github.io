@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagi Dessalegn portfolio</title>
+<meta name="description" content="Dagi Dessalegn, founder and software engineer. I built CleanstayHQ, a cleaning dispatch and payments platform running real cleanings in Austin.">
+<meta name="claude:search" content="Software engineering portfolio for Dagmawi (Dagi) Dessalegn, founder and engineer of CleanstayHQ, a cleaning dispatch and payments platform in Austin. Opens with a real job's timeline from booking to approval, then an engineering log of production bugs and fixes, the walkthrough video, a clickable architecture diagram, a Postgres table explorer, the dispatch scoring weights, and other shipped projects like Contract Radar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fafbfa;--white:#ffffff;--ink:#172b2e;--teal:#1f4a50;--mute:#5b6b6c;--rule:#d5dedc;--mint:#e4f1ec;--go:#1e8a5f;--warn:#9a6a00;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.1}
+h2{font-size:clamp(30px,3.6vw,44px);max-width:22ch}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+code,.mono{font-family:var(--mono);font-size:.84em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,20px)}
+section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--rule)}
+.lead{font-size:19px;color:var(--mute);margin-top:14px}
+.head{margin-bottom:clamp(28px,4vw,48px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;flex-wrap:wrap}
+.top b{font-weight:600;font-size:18px}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:0 0 auto;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:16px}
+.top nav a:hover{background:var(--mint)}
+@media(max-width:640px){.top{padding-block:16px 8px}.top nav{width:100%;margin-inline:-12px}}
+</style>
+<header class="wrap top"><b>Dagi Dessalegn</b><nav aria-label="Sections"><a href="#story">Story</a><a href="#log">Engineering log</a><a href="#product">Product</a><a href="#system">System</a><a href="#work">Other work</a><a href="#contact">Contact</a></nav></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);grid-template-areas:'copy ticket' 'facts ticket';grid-template-rows:auto 1fr;gap:0 clamp(32px,5vw,72px);align-items:start;padding-block:clamp(28px,5vw,64px) clamp(56px,7vw,96px)}
+.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.04;letter-spacing:-.025em;max-width:15ch}
+.hero .intro{font-size:19px;color:var(--mute);margin:22px 0 28px;max-width:46ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;font-weight:500;text-decoration:none;border:1px solid var(--teal)}
+.btn.solid{background:var(--teal);color:#fff}
+.btn.line{color:var(--teal);background:transparent}
+.facts{margin:40px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;font-size:16px;max-width:520px}
+.facts dt{color:var(--mute);padding:10px 0;border-top:1px solid var(--rule)}
+.facts dd{margin:0;padding:10px 0;border-top:1px solid var(--rule)}
+.copy{grid-area:copy}.ticket{grid-area:ticket}.facts{grid-area:facts}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'copy' 'ticket' 'facts';gap:0}.ticket{margin-top:36px!important}}
+
+.ticket{background:var(--white);border:1px solid var(--rule);border-radius:8px;position:relative;box-shadow:0 1px 0 var(--rule),0 24px 48px -32px rgba(23,43,46,.35)}
+.ticket::before{content:"";position:absolute;left:18px;right:18px;top:-6px;height:12px;background:radial-gradient(circle at 6px 6px,var(--paper) 5px,transparent 5.5px) 0 0/18px 12px repeat-x}
+.tk-head{padding:26px 24px 18px;border-bottom:1px dashed var(--rule)}
+.tk-head h2{font-size:22px;max-width:none;letter-spacing:-.01em}
+.tk-head p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.tk-list{list-style:none;margin:0;padding:12px 12px 4px}
+.tk-list button{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left;background:none;border:0;padding:10px 12px;border-radius:6px;position:relative}
+.tk-list button:hover{background:var(--paper)}
+.tk-list button[aria-pressed=true]{background:var(--mint)}
+.tk-list li:not(:last-child) button::after{content:"";position:absolute;left:23px;top:36px;bottom:-10px;width:2px;background:var(--rule)}
+.tk-list li.on:not(:last-child) button::after{background:var(--teal)}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;background:var(--white);position:relative;z-index:1;transition:background .25s,border-color .25s}
+.chk svg{opacity:0;transition:opacity .25s}
+.on .chk{background:var(--teal);border-color:var(--teal)}
+.on .chk svg{opacity:1}
+.tk-list strong{display:block;font-weight:500}
+.tk-list small{display:block;color:var(--mute);font-size:14px}
+.tk-time{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.tk-time span{display:block;color:var(--mute);font-size:13px}
+.tk-why{margin:4px 24px 0;padding:16px 0;border-top:1px dashed var(--rule);font-size:15px;min-height:118px}
+.tk-why p{margin:0 0 6px}
+.tk-why .w{color:var(--mute)}
+.tk-foot{padding:16px 24px 22px;border-top:1px solid var(--rule);font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tk-foot b{font-weight:600;color:var(--go)}
+</style>
+<main>
+<div class="wrap hero">
+  <div class="copy">
+    <h1>Hi, I'm Dagi. I built CleanstayHQ, and it runs real cleanings in Austin.</h1>
+    <p class="intro">Hosts book and pay, the system finds a cleaner by text, the cleaner checks in by GPS and works a photo checklist, and the cleaner gets paid once the host approves. I designed it, wrote it with AI coding tools under my own architecture and review, and I run it in production.</p>
+    <div class="acts"><a class="btn solid" href="mailto:Dagmawii.2026@gmail.com">Email me</a><a class="btn line" href="#product">Watch the tour</a></div>
+  </div>
+    <dl class="facts">
+      <dt>In use</dt><dd>Real hosts, a company account and nearly 20 cleaners</dd>
+      <dt>Database</dt><dd>65 Postgres tables, 70 hand-written migrations</dd>
+      <dt>Tests</dt><dd>About 250 unit tests and 360 end-to-end checks on staging</dd>
+      <dt>Services</dt><dd>Stripe, Twilio, Resend, Cloudflare R2, Sentry, Google Maps, web push</dd>
+    </dl>
+  <figure class="ticket" style="margin:0" aria-labelledby="tk-title">
+    <div class="tk-head"><h2 id="tk-title">One real job, start to finish</h2><p>Entire property in Austin, booked for Oct 23, 11:30 AM to 1:30 PM. Tap a step to see what the system did.</p></div>
+    <ol class="tk-list" id="tk"></ol>
+    <div class="tk-why" id="tkwhy" aria-live="polite"></div>
+    <div class="tk-foot"><span>Booked to approved in <b>28 h 27 min</b></span><span>Tip charged $8.50, payout unlocked</span></div>
+  </figure>
+</div>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;max-width:900px}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:1px solid var(--rule)}
+.tl li:last-child{border-bottom:1px solid var(--rule)}
+.tl .when{font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
+.tl h3{font-size:22px;margin-bottom:8px}
+.tl p{margin:0;color:var(--mute)}
+.tl .lesson{margin-top:12px;padding-left:14px;border-left:3px solid var(--teal);color:var(--ink)}
+.closer{margin-top:36px;font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:-.01em;max-width:30ch}
+@media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="story"><div class="wrap">
+  <div class="head"><h2>How I got here</h2><p class="lead">Every project taught me something the next one needed.</p></div>
+  <ol class="tl">
+    <li><div class="when">2023</div><div><h3>Started Awrari for local businesses</h3><p>I started Awrari as a one-person shop helping local businesses get found online. I built websites, ran local SEO, set up and managed Google Business profiles, and stayed on monthly as their go-to for anything technical. I found clients on Upwork and Bark: two years on each, with up to 10 clients on each.</p></div></li>
+    <li><div class="when">2023 to 2025</div><div><h3>Spread into new industries</h3><p>I helped property managers run their Airbnb bookings, helped new realtors build and market their portfolios, and worked alongside a local IT government contractor on bid projects.</p></div></li>
+    <li><div class="when">2024</div><div><h3>Built dispatch software for SwiftMed Rides</h3><p>My first big build of my own: dispatch and trip software for a non-emergency medical transportation company.</p><p class="lesson">It taught me that software isn't just code. It's compliance, credibility and speed, and it only matters if it works in the real world.</p></div></li>
+    <li><div class="when">Next</div><div><h3>Built Social Automation AI</h3><p>One dashboard where creators and businesses plan content and run promotions across Google, YouTube and paid channels. It made real progress, and I paused it until I have the legal and compliance support to do it right.</p></div></li>
+    <li><div class="when">Nov 2025</div><div><h3>Built CleanstayHQ</h3><p>I built it, tested it with real hosts and cleaners, and kept iterating. It now runs real cleanings in Austin, from booking to payout, and I'm improving it with scale in mind. In December, Awrari became an LLC.</p></div></li>
+    <li><div class="when">2026</div><div><h3>Shipped Contract Radar for Zadris Inc</h3><p>Zadris asked me to build a SAM.gov contract-alert tool. I delivered it in under a week, and they asked me to build the full commercial version. It taught me how to ship on both Google Play and the Apple App Store.</p></div></li>
+  </ol>
+  <p class="closer">I don't just build tools. I think in systems, every day.</p>
+</div></section>
+
+<style>
+.log{display:grid;gap:0}
+.entry{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:32px 0;border-top:1px solid var(--rule)}
+.entry:last-child{border-bottom:1px solid var(--rule)}
+.status{font-size:15px;color:var(--mute)}
+.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--go);margin-right:8px;vertical-align:1px}
+.status.stg i{background:var(--warn)}
+.entry h3{font-size:24px;margin-bottom:14px;max-width:32ch}
+.entry dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;max-width:72ch}
+.entry dt{font-weight:600}
+.entry dd{margin:0;color:var(--ink)}
+@media(max-width:720px){.entry{grid-template-columns:minmax(0,1fr)}.entry dl{grid-template-columns:minmax(0,1fr);gap:2px}.entry dd{margin-bottom:10px}}
+</style>
+<section id="log"><div class="wrap">
+  <div class="head"><h2>Engineering log</h2><p class="lead">Production problems I traced and fixed. The rule I work by: don't patch the screen that shows the bug. Find where the bad data is created and fix it there, so every screen that reads it is fixed at once.</p></div>
+  <div class="log" id="loglist"></div>
+</div></section>
+
+<style>
+.prod{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:880px){.prod{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;border-radius:8px;background:#0f1715;display:block;border:1px solid var(--rule)}
+figcaption{font-size:15px;color:var(--mute);margin-top:10px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots figure{flex:0 0 min(82%,400px);scroll-snap-align:start;margin:0}
+.shots img{width:100%;height:280px;object-fit:contain;background:var(--white);border:1px solid var(--rule);border-radius:8px;display:block}
+.srow{display:flex;gap:10px;margin-top:14px}
+.srow button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:var(--white)}
+.srow button:hover{border-color:var(--teal)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
+.roles div{border-top:2px solid var(--teal);padding-top:14px}
+.roles p{color:var(--mute);font-size:16px;margin:6px 0 0}
+@media(max-width:720px){.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="product"><div class="wrap">
+  <div class="head"><h2>What hosts and cleaners actually use</h2><p class="lead">Real screens from the staging app and an 81-second walkthrough: add a property, book, follow the cleaning live, approve and pay.</p></div>
+  <div class="prod">
+    <figure style="margin:0"><video controls preload="none" poster="img/poster.jpg" src="img/walkthrough.mp4"></video><figcaption>Walkthrough, recorded on staging.</figcaption></figure>
+    <div>
+      <div class="shots" id="shots" tabindex="0" aria-label="App screens, scroll sideways">
+        <figure><img src="img/type.webp" alt="Add property: choose a property type" loading="lazy"><figcaption>Adding a property takes six guided steps</figcaption></figure>
+        <figure><img src="img/booking.webp" alt="Booking a cleaning with a schedule" loading="lazy"><figcaption>The full price is shown before paying</figcaption></figure>
+        <figure><img src="img/finding.webp" alt="Stay detail showing Finding your cleaner" loading="lazy"><figcaption>Dispatch starts the moment it's paid</figcaption></figure>
+        <figure><img src="img/progress.webp" alt="A real job's progress: booked, confirmed, on the way, arrived, cleaned, ready for review, approved" loading="lazy"><figcaption>A real job, every step timestamped</figcaption></figure>
+        <figure><img src="img/today.webp" alt="My Stays dashboard with today's cleaning" loading="lazy"><figcaption>The host's day at a glance</figcaption></figure>
+      </div>
+      <div class="srow"><button id="sp" type="button">Previous screen</button><button id="sn" type="button">Next screen</button></div>
+    </div>
+  </div>
+  <div class="roles">
+    <div><h3>Hosts</h3><p>Add properties, sync Airbnb calendars, book one-off or recurring cleanings, review photos and approve.</p></div>
+    <div><h3>Companies</h3><p>Property managers add their team, choose who can pay and approve, and run many properties from one account.</p></div>
+    <div><h3>Cleaners</h3><p>Get offers by text and push, check in on site, work the checklist with photos and get paid through Stripe.</p></div>
+  </div>
+</div></section>
+
+<style>
+.sys{display:grid;gap:clamp(56px,7vw,88px)}
+.pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)!important}}
+.sub h3{font-size:26px;margin-bottom:8px}
+.sub>p{color:var(--mute)}
+.panel{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:20px 22px}
+.panel h4{margin:0 0 8px;font-size:18px;font-weight:600}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:5px 0}
+.svgbox{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.svgbox svg{width:100%;height:auto;display:block;color:var(--ink)}
+.node{cursor:pointer}.node:hover rect{stroke:#1f4a50}
+.node text{fill:var(--ink);font:600 14px "Bricolage Grotesque",sans-serif}.node .sub{font:400 12px "Bricolage Grotesque",sans-serif;fill:var(--mute)}
+.edge{stroke:#9aaaa8;stroke-width:1.5;fill:none}.elab{font:12px "Bricolage Grotesque",sans-serif;fill:var(--mute)}
+.erd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.erd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.erd{grid-template-columns:minmax(0,1fr)}}
+.grp{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.grp h4{margin:0 0 10px;font-size:17px;font-weight:600}
+.grp h4 span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.tbl{display:flex;flex-wrap:wrap;gap:6px}
+.tbl button{border:1px solid var(--rule);background:var(--white);border-radius:4px;padding:7px 10px;min-height:38px;font-family:var(--mono);font-size:13px}
+.tbl button:hover{border-color:var(--teal)}
+.tbl button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tdetail{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.tdetail{grid-template-columns:minmax(0,1fr)}}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cols span{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:2px 7px}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:28px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{padding:18px 0;border-top:1px solid var(--rule)}
+.why h4{margin:0 0 6px;font-size:18px;font-weight:600}
+.why p{margin:0;color:var(--mute);font-size:16px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:12px;align-items:center;margin:9px 0;font-size:16px}
+.bar i{display:block;height:10px;border-radius:2px;background:var(--teal)}
+.bar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.cand{display:grid;gap:8px}
+.cand label{font-size:15px;display:grid;grid-template-columns:120px minmax(0,1fr) 34px;gap:10px;align-items:center}
+.cand input{width:100%;accent-color:#1f4a50;min-height:32px}
+.cand b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.rank{margin-top:16px;display:grid;gap:6px}
+.rank div{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+.rank div.top{border-color:var(--go);background:var(--mint)}
+.rank em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+.stack{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px;max-width:860px}
+.stack dt{font-weight:600;padding:12px 0;border-top:1px solid var(--rule)}
+.stack dd{margin:0;padding:12px 0;border-top:1px solid var(--rule)}
+@media(max-width:560px){.stack{grid-template-columns:minmax(0,1fr)}.stack dd{border-top:0;padding-top:0}}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,36px)}
+@media(max-width:900px){.ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ops{grid-template-columns:minmax(0,1fr)}}
+.ops div{padding:16px 0;border-top:1px solid var(--rule)}
+.ops h4{margin:0 0 6px;font-size:17px;font-weight:600}
+.ops p{margin:0;font-size:15px;color:var(--mute)}
+</style>
+<section id="system"><div class="wrap">
+  <div class="head"><h2>How the system is built</h2><p class="lead">Deliberately simple to run: one Node process, one Postgres database, and the outside services it calls. Everything below comes from the real codebase.</p></div>
+  <div class="sys">
+
+    <div class="sub">
+      <h3>Architecture</h3><p>Tap any box to see what it does.</p>
+      <div class="pair">
+        <figure class="svgbox" style="margin:0"><div><svg id="arch" role="img" aria-label="Architecture: the React app talks to one Node process, which owns Postgres, reads Airbnb calendars and Google Maps, and calls Stripe, Twilio, Resend, Cloudflare R2, web push and Sentry; Railway runs staging and production"></svg></div><figcaption>Arrows show who calls whom. Stripe sends webhooks back, and every money movement is written to a ledger.</figcaption></figure>
+        <div class="panel" id="archp" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Stack</h3><p>Everything below is built and running.</p>
+      <dl class="stack">
+        <dt>Frontend</dt><dd>React 19, TypeScript, Tailwind CSS 4, Vite</dd>
+        <dt>Backend</dt><dd>Node 20, Express, Socket.IO for live updates, a background scheduler for every engine</dd>
+        <dt>Database</dt><dd>Supabase Postgres, Drizzle ORM, Supavisor transaction pooler</dd>
+        <dt>Payments</dt><dd>Stripe payments and saved cards, Stripe Connect Express for cleaner payouts, verified webhooks</dd>
+        <dt>Messaging</dt><dd>Twilio texts and calls, Resend email, web push notifications</dd>
+        <dt>Storage</dt><dd>Cloudflare R2 for job photos and nightly database backups</dd>
+        <dt>Maps</dt><dd>Google Maps for address lookup, geofenced check-in and distance</dd>
+        <dt>Monitoring</dt><dd>Sentry error monitoring and request tracing, plus priority alerts by text, call and push</dd>
+        <dt>Hosting</dt><dd>Railway, with separate staging and production environments</dd>
+        <dt>Testing</dt><dd>Vitest unit tests and end-to-end suites that run against staging</dd>
+      </dl>
+    </div>
+    <div class="sub">
+      <h3>Database</h3><p>Supabase Postgres, modelled in TypeScript with Drizzle. The schema is shared by the server and the React app, so a status means the same thing on every screen. Here are 31 of the 65 tables. Tap one to see its real columns.</p>
+      <div class="erd" id="erd"></div>
+      <div class="tdetail panel" id="tdetail" aria-live="polite"></div>
+      <div class="why">
+        <div><h4>Postgres, because the data is a chain</h4><p>A payout needs an approved job, which needs a paid booking, which needs a property. Foreign keys and transactions keep that chain intact, so nobody is paid for a job that doesn't exist.</p></div>
+        <div><h4>Statuses are database enums</h4><p>Booking, job, dispatch and payout states live in one shared file and become Postgres enums. A mistyped status fails loudly instead of creating a job nobody can see.</p></div>
+        <div><h4>Drizzle keeps code and database in step</h4><p>The schema is TypeScript, so a renamed column breaks the build instead of production, and queries are typed from the table to the screen.</p></div>
+        <div><h4>Migrations by hand, staging first</h4><p>70 numbered SQL files, each additive and safe to re-run. A release check verifies every migration and the money new code would move before any deploy.</p></div>
+        <div><h4>Every dollar lands in a ledger</h4><p>Each charge, refund and payout writes a row to <code>ledger_transactions</code>, with Stripe as the source of truth. Payouts stay locked until the host approves.</p></div>
+        <div><h4>Built for the pooler it runs on</h4><p>Production uses Supabase's transaction pooler with a 15-connection pool and a 120-second query cap. Session-level settings are banned, and backups run nightly.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Dispatch scoring</h3><p>When a booking is paid, every eligible cleaner is scored and the job is offered in rank order. These are the real weights. Fairness counts as much as acceptance, so work spreads out instead of always going to the same person.</p>
+      <div class="pair" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div class="panel"><h4>Weights</h4><div id="weights"></div><p class="note" style="margin:12px 0 0">New cleaners get a starting boost and cleaners who match the job's scope get a bonus. Every score is saved to <code>dispatch_score_logs</code>, so any offer can be explained later.</p></div>
+        <div class="panel"><h4>Try it with sample cleaners</h4><p class="note">Move Cleaner C's sliders and watch the order change.</p><div class="cand" id="sliders"></div><div class="rank" id="rank" aria-live="polite"></div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Running it</h3>
+      <div class="ops">
+        <div><h4>Two environments</h4><p>Staging runs the <code>dev</code> branch with background engines off. Production runs <code>main</code> on Railway and changes only on an explicit go.</p></div>
+        <div><h4>Alerts by priority</h4><p>Urgent alerts text and call admins at any hour. Lower ones wait out quiet hours or roll into a morning summary. Errors go to Sentry.</p></div>
+        <div><h4>Retries that give up loudly</h4><p>Background events retry at 1, 5, 15 and 60 minutes, then mark themselves failed and raise an alert instead of vanishing.</p></div>
+        <div><h4>Limits written down</h4><p>It runs on one server by design for now, and a scaling audit lists exactly what must move before adding a second.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sam{margin-top:16px;font-size:17px}
+.sam b{font-weight:600;color:var(--go)}
+.proj{display:grid;grid-template-columns:112px minmax(0,1fr);gap:clamp(16px,3vw,28px);padding:24px 0;border-top:1px solid var(--rule);align-items:start}
+.proj:last-of-type{border-bottom:1px solid var(--rule)}
+.th{width:112px;height:84px;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--white)}
+.th img,.th svg{width:100%;height:100%;object-fit:cover;display:block}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:6px}
+.proj h3{font-size:22px}
+.proj p{margin:0;color:var(--mute)}
+.proj .st{font-size:15px;color:var(--ink)}
+@media(max-width:520px){.proj{grid-template-columns:88px minmax(0,1fr)}.th{width:88px;height:66px}.proj h3{font-size:19px}}
+.next{margin-top:40px;padding:22px 24px;border:1px dashed var(--rule);border-radius:8px}
+.next h3{font-size:19px}
+.next ul{margin:10px 0 0;padding-left:20px;color:var(--mute)}
+</style>
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Other work, under Awrari Solutions</h2>
+    <p class="sam"><b>Active on SAM.gov.</b> Awrari Solutions LLC is a registered federal entity, eligible for government contracts and teaming work.</p></div>
+  <div class="proj"><div class="th"><img src="img/radar.webp" alt="Contract Radar app icon" loading="lazy"></div><div><div class="ph"><h3>Contract Radar</h3><span class="st">Live on Google Play, iOS in beta</span></div><p>A federal contract-alert app built for Zadris Inc. Each business gets a daily digest of new SAM.gov opportunities that match it. <a href="https://radar.zadrisinc.com">radar.zadrisinc.com</a></p></div></div>
+  <div class="proj"><div class="th"><img src="img/businesssflow.webp" alt="BusinesssFlow app icon" loading="lazy"></div><div><div class="ph"><h3>BusinesssFlow</h3><span class="st">Live</span></div><p>A website health report for local businesses in about 60 seconds, with plain-English fixes owners can act on. <a href="https://www.businesssflow.com">businesssflow.com</a></p></div></div>
+  <div class="proj"><div class="th"><img src="img/socialai.webp" alt="Social Automation AI dashboard showing the YouTube Studio module" loading="lazy"></div><div><div class="ph"><h3>Social Automation AI</h3><span class="st">Paused</span></div><p>One dashboard for creators and businesses to manage content and promotions across YouTube, Google and paid channels. Paused until the legal and compliance support is in place.</p></div></div>
+  <div class="proj"><div class="th"><img src="img/swiftmed.webp" alt="SwiftMed Rides clinic partner onboarding kit" loading="lazy"></div><div><div class="ph"><h3>SwiftMed Rides</h3><span class="st">In development</span></div><p>Dispatch, scheduling and trip software for a non-emergency medical transportation company, plus the clinic partner onboarding kit. Same dispatch thinking as CleanstayHQ.</p></div></div>
+  <div class="proj"><div class="th"><img src="img/circuit.webp" alt="The Circuit soccer league crest" loading="lazy"></div><div><div class="ph"><h3>The Circuit</h3><span class="st">Rolling out in Austin</span></div><p>A monthly competition engine for local sports, built on LeagueMaster Pro. Every season runs the same way: teams join, play a group stage, advance to knockouts and crown one champion. Standings update automatically, then the next month resets. Starting with soccer and built to work for any court sport.</p></div></div>
+  <div class="next"><h3>Next for CleanstayHQ, not live yet</h3><ul><li>Company accounts that run their own cleaning crews, with the marketplace as backup</li><li>A native cleaner app, wrapped with Capacitor and Codemagic</li><li>Checkr background checks, built and waiting in staging</li></ul></div>
+</div></section>
+</main>
+
+<style>
+.foot{background:var(--teal);color:#e9f2ef}
+.foot section{border:0}
+.foot h2{color:#fff;font-size:clamp(30px,4vw,48px);max-width:none}
+.foot .big{display:inline-block;margin-top:18px;font-size:clamp(22px,3vw,34px);color:#fff;font-weight:500;word-break:break-word}
+.foot ul{list-style:none;padding:0;margin:28px 0 0;display:flex;gap:28px;flex-wrap:wrap}
+.foot a{color:#fff}
+.foot p{color:#c9dcd6;margin-top:12px}
+</style>
+<footer class="foot" id="contact"><section><div class="wrap">
+  <h2>Let's talk.</h2>
+  <p>Dagmawi (Dagi) Dessalegn, Austin, Texas. Open to software engineering, solutions and implementation roles.</p>
+  <a class="big" href="mailto:Dagmawii.2026@gmail.com">Dagmawii.2026@gmail.com</a>
+  <ul><li><a href="https://www.linkedin.com/in/dagmawi-dessalegn-3b03b019a/">LinkedIn</a></li><li><a href="https://cleanstayhq.com">cleanstayhq.com</a></li></ul>
+</div></section></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const steps=[
+ ['Booked and paid','Oct 22','8:51 AM','','The host booked and was charged through Stripe up front. The booking, the payment and a ledger entry were written together.','bookings, payments, ledger_transactions'],
+ ['Cleaner confirmed','Oct 22','8:32 PM','11 h 41 min later','Dispatch scored the eligible cleaners and sent offers by text and push, in rank order with an expiry. The first to accept got the job.','cleaner_jobs, dispatch_score_logs, sms_logs'],
+ ['On the way','Oct 23','9:40 AM','13 h 8 min later','The cleaner tapped "on my way" and the host was notified.','job_events, notifications'],
+ ['Arrived','Oct 23','9:40 AM','Checked in on site','Check-in only counts inside the property\'s geofence, so arrival is recorded by location, not taken on trust.','cleaner_presence_logs, job_presence_logs'],
+ ['Cleaning, 6 of 6 done','Oct 23','10:23 AM','43 min later','The cleaner worked the room-by-room checklist and uploaded before and after photos.','checklist_completions, job_photos'],
+ ['Ready for review','Oct 23','12:00 PM','1 h 37 min later','The host got the photos to review. They could approve or raise an issue, which opens a dispute flow.','job_events'],
+ ['Approved','Oct 23','1:18 PM','1 h 18 min later','Approval unlocked the cleaner\'s payout through Stripe Connect, and the tip was charged. The ledger records both sides.','payout_logs, ledger_transactions, job_cleaner_reviews']
+];
+const CHK='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('tk').innerHTML=steps.map((s,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false"><span class="chk">${CHK}</span><span><strong>${esc(s[0])}</strong>${s[3]?`<small>${esc(s[3])}</small>`:''}</span><span class="tk-time">${esc(s[2])}<span>${esc(s[1])}</span></span></button></li>`).join('');
+const lis=[...$('tk').children];
+function sel(i){lis.forEach((li,j)=>li.firstChild.setAttribute('aria-pressed',j===i));const s=steps[i];$('tkwhy').innerHTML=`<p>${esc(s[4])}</p><p class="w">Recorded in <code>${esc(s[5])}</code></p>`;}
+$('tk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.dataset.i);});
+const fill=n=>lis.forEach((li,j)=>li.classList.toggle('on',j<n));
+if(reduce){fill(steps.length);}else{let n=0;fill(0);const t=setInterval(()=>{fill(++n);if(n>=steps.length)clearInterval(t);},320);}
+$('tkwhy').innerHTML='<p class="w">Every step above is a real timestamp from a paid job. Tap one to see what happened behind it and where it\'s recorded.</p>';
+
+const log=[
+ ['live','Fixed in production','Year-long phantom bookings','The admin dashboard showed 368-night stays, and one of them dispatched a real text to a cleaner.','Calendar sync was reading Airbnb "Not available" blocks as guest stays. Hiding long bookings on the dashboard would have left dispatch reading the same bad data.','Each calendar entry now records its type through an enum migration, so blocks never become bookings. The dashboard and dispatch were fixed at the same time.'],
+ ['live','Fixed in production','Cleaner payout setup failing silently','Cleaners started Stripe Connect onboarding and never came back as connected. No error anywhere.','I walked the Express Connect flow step by step, from the onboarding link to the return URL, and found a hyphen where a slash belonged in the path.','One character fixed, and the onboarding flow was hardened around it so a broken return is caught.'],
+ ['live','Fixed in production','Paid jobs not reaching any cleaner','Paid bookings sat unassigned while dispatch looked healthy from the outside.','I followed one booking through every dispatch gate and logged each decision. Three causes: a UTC date-parsing bug, an eligibility check reading a column that didn\'t exist, and company IDs missing on corporate properties.','Each cause was fixed where it started, and paid jobs began reaching cleaners again.'],
+ ['stg','On staging, going out next','Bookings without an audit trail','An audit found 8 places in the code that could change a booking\'s status without recording who did it or why.','Jobs already had an event log; bookings didn\'t. I mapped every path that changes a booking status.','All 8 now go through one logged function, a test fails the build if anyone adds an unlogged path, and the admin\'s reason shows on the timeline.']
+];
+$('loglist').innerHTML=log.map(c=>`<article class="entry"><div class="status ${c[0]}"><i aria-hidden="true"></i>${esc(c[1])}</div><div><h3>${esc(c[2])}</h3><dl><dt>Symptom</dt><dd>${esc(c[3])}</dd><dt>Cause</dt><dd>${esc(c[4])}</dd><dt>Fix</dt><dd>${esc(c[5])}</dd></dl></div></article>`).join('');
+
+const sh=$('shots');
+const move=d=>{const f=sh.querySelector('figure');sh.scrollBy({left:d*((f?f.getBoundingClientRect().width:300)+14),behavior:reduce?'auto':'smooth'});};
+$('sp').onclick=()=>move(-1);$('sn').onclick=()=>move(1);
+sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);});
+
+const nodes=[
+ {id:'client',x:20,y:60,w:130,h:70,t:'React app',s:'React 19, TypeScript',h:'Client: React 19, TypeScript, Tailwind',d:['One app with views for hosts, companies, cleaners and admins','Live updates over Socket.IO, so a host watches the job move without refreshing','Web push for job offers and alerts through a service worker','Built by Vite and served by the same Node process']},
+ {id:'api',x:270,y:40,w:220,h:110,t:'Node process',s:'Express, Socket.IO, engines',h:'Server: one Node 20 process',d:['Express API for every screen, plus Socket.IO rooms for live job status','A scheduler runs every background engine: dispatch, offer expiry, reminders, payouts, calendar sync','Pricing, statuses and permissions come from one shared folder used by client and server','Bundled into one file for production, so a deploy is one artifact']},
+ {id:'db',x:300,y:230,w:160,h:70,t:'Postgres',s:'Supabase, Drizzle',h:'Database: Supabase Postgres via Drizzle',d:['65 tables, with statuses enforced as Postgres enums','Transaction pooler in production, a pool of 15 and a 120-second query cap','Hand-written additive migrations, staging before production','Nightly backups to a private Cloudflare R2 bucket, kept 14 days']},
+ {id:'stripe',x:580,y:45,w:160,h:50,t:'Stripe',s:'Payments, Connect',h:'Stripe: payments and payouts',d:['Hosts pay by card; companies can auto-charge a saved card','Cleaners onboard to Stripe Connect Express and are paid after approval','Webhooks are verified and processed exactly once; Stripe is the source of truth','Every movement is mirrored in the ledger table']},
+ {id:'twilio',x:580,y:115,w:160,h:50,t:'Twilio',s:'Texts, calls',h:'Twilio: texts and calls',d:['Job offers and updates by text, matching the approved toll-free wording','Urgent alerts call admins with press-1 screening','Every text is logged for delivery checks']},
+ {id:'resend',t:'Resend',s:'Email',h:'Resend: email',d:['Transactional email sent from the cleanstayhq.com domain','Every email is logged in email_logs']},
+ {id:'r2',t:'Cloudflare R2',s:'Object storage',h:'Cloudflare R2: object storage',d:['Cleaner before and after photos are stored in R2','Nightly database backups go to a private R2 bucket, kept 14 days']},
+ {id:'push',t:'Web push',s:'Offers, alerts',h:'Web push',d:['Job offers, direct assignments and ops alerts go straight to phones','Subscriptions are stored in push_subscriptions','If push keys are missing, it switches off without breaking anything']},
+ {id:'sentry',t:'Sentry',s:'Error monitoring',h:'Sentry: error monitoring',d:['Captures errors and request traces in production','Request bodies, cookies and auth headers are stripped before sending','Health checks are never traced, so the signal stays clean']},
+ {id:'cal',x:20,y:180,w:150,h:50,t:'Airbnb calendars',s:'iCal feeds',h:'Calendar sync',d:['Each property can sync its Airbnb calendar','Checkouts turn into cleanings automatically','Owner-blocked dates are stored as blocks, never as stays (see the log)']},
+ {id:'gps',x:20,y:260,w:150,h:50,t:'Google Maps',s:'Addresses, geofence',h:'Maps: addresses and geofencing',d:['Addresses are validated when a property is added','Check-in is matched against the property location','Distance feeds the dispatch score']},
+ {id:'stg',x:60,y:415,w:280,h:28,t:'Staging: dev branch, engines off',s:'',h:'Staging',d:['Runs the dev branch on its own database','Background engines are off, so nothing texts or charges real people','About 360 end-to-end checks run here, including a busy-day race test']},
+ {id:'prd',x:400,y:415,w:320,h:28,t:'Production: main, cleanstayhq.com',s:'',h:'Production',d:['Runs main with the scheduler on and one server','Changes reach it only after a release check and an explicit go']}
+];
+const svg=$('arch');
+const POS={
+ wide:{vb:'0 0 760 470',client:[20,60,130,70],api:[270,40,220,110],db:[300,230,160,70],stripe:[580,30,160,46],twilio:[580,86,160,46],resend:[580,142,160,46],r2:[580,198,160,46],push:[580,254,160,46],sentry:[580,310,160,46],cal:[20,180,150,50],gps:[20,260,150,50],stg:[60,415,280,28],prd:[400,415,320,28],
+  rail:[20,380,720,70,36,404],
+  edges:[['M150 95 H270','HTTPS + Socket.IO',160,86],['M380 150 V230','Drizzle, pooled',390,196],['M490 58 L580 53'],['M490 82 L580 109'],['M490 106 L580 165'],['M490 124 L580 221'],['M490 138 L580 277'],['M490 148 L580 333'],['M270 115 L170 200'],['M270 130 L170 280'],['M740 53 H754 V16 H400 V40','Stripe webhooks',560,11]]},
+ tall:{vb:'0 0 360 760',client:[20,16,320,56],api:[20,108,320,78],cal:[20,226,150,56],gps:[190,226,150,56],db:[20,326,320,56],stripe:[20,420,150,52],twilio:[190,420,150,52],resend:[20,488,150,52],r2:[190,488,150,52],push:[20,556,150,52],sentry:[190,556,150,52],stg:[30,676,300,26],prd:[30,712,300,26],
+  rail:[16,648,328,104,30,666],
+  edges:[['M180 72 V108','HTTPS + Socket.IO',188,94],['M100 186 V226'],['M260 186 V226'],['M180 186 V326','Drizzle, pooled',188,312],['M20 150 H8 V582 H20'],['M8 446 H20'],['M8 514 H20'],['M340 150 H352 V582 H340'],['M352 446 H340'],['M352 514 H340']]}
+};
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+let selId='api';
+function draw(){
+ const L=matchMedia('(max-width:620px)').matches?POS.tall:POS.wide;
+ svg.textContent='';svg.setAttribute('viewBox',L.vb);
+ const defs=mk('defs',{});const m=mk('marker',{id:'ar',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'});m.appendChild(mk('path',{d:'M0 0L10 5L0 10z',fill:'#8c9d9a'}));defs.appendChild(m);svg.appendChild(defs);
+ const r=L.rail;svg.appendChild(mk('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:8,fill:'none',stroke:'#c3cfcc','stroke-dasharray':'5 5'}));
+ const rl=mk('text',{x:r[4],y:r[5],class:'elab'});rl.textContent='Railway';svg.appendChild(rl);
+ L.edges.forEach(e=>{svg.appendChild(mk('path',{d:e[0],fill:'none',stroke:'#8c9d9a','stroke-width':1.5,'marker-end':'url(#ar)'}));if(e[1]){const t=mk('text',{x:e[2],y:e[3],class:'elab'});t.textContent=e[1];svg.appendChild(t);}});
+ nodes.forEach(n=>{const p=L[n.id];if(!p)return;const g=mk('g',{class:'node','data-id':n.id,tabindex:0,role:'button','aria-label':n.h});
+  const on=n.id===selId;g.appendChild(mk('rect',{x:p[0],y:p[1],width:p[2],height:p[3],rx:6,fill:on?'#e4f1ec':'#fafbfa',stroke:on?'#1f4a50':'#a9b8b5','stroke-width':on?2.5:1.5}));
+  const sh=p[3]<40,cm=p[3]<50;const t=mk('text',{x:p[0]+12,y:p[1]+(sh?18:cm?20:24)});t.textContent=n.t;g.appendChild(t);
+  if(n.s&&!sh){const s2=mk('text',{x:p[0]+12,y:p[1]+(cm?37:44),class:'sub'});s2.textContent=n.s;g.appendChild(s2);}
+  svg.appendChild(g);});
+}
+draw();matchMedia('(max-width:620px)').addEventListener('change',draw);
+function pick(id){const n=nodes.find(x=>x.id===id);selId=id;draw();$('archp').innerHTML=`<h4>${esc(n.h)}</h4><ul>${n.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;}
+svg.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)pick(g.dataset.id);});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id);}});
+pick('api');
+
+const groups=[
+ ['People and accounts','Who signs in, and for whom',[
+  ['users','Everyone who signs in: hosts, cleaners, company staff and admins, with a role enum.',['id','role','name','email','phone','company_id','stripe_customer_id','stripe_account_id'],'companies, company_members, cleaner_jobs'],
+  ['companies','Property managers and cleaning companies: seats, plan and response times.',['id','name','seat_count','manages_properties','has_crew','plan_status','sla_response_minutes','stripe_customer_id'],'company_members, users'],
+  ['company_members','Who belongs to which company and in what role, so permissions come from one place.',['id','user_id','company_id','role','joined_at'],'companies, users, company_member_properties']]],
+ ['Cleaners','Onboarding, reliability and presence',[
+  ['cleaner_onboarding_applications','Each cleaner\'s signup application, reviewed by an admin before they get jobs.',['id','cleaner_id','account_type','status','current_step','submitted_at','reviewed_at','reviewed_by'],'users, cleaner_onboarding_steps'],
+  ['cleaner_onboarding_steps','The steps inside an application, each one submitted and reviewed on its own.',['id','application_id','step_key','step_status','is_required','submitted_at','reviewed_at','review_notes'],'cleaner_onboarding_applications'],
+  ['cleaner_performance_metrics','The numbers dispatch scores against: completed jobs, declines, response time, no-shows.',['cleaner_id','completed_jobs','declined_jobs','acceptance_rate','average_response_seconds','no_show_count','cancellation_count','reliability_score'],'users, dispatch_score_logs'],
+  ['cleaner_strikes','Late cancellations recorded as strikes, which an admin can void with a note.',['id','cleaner_id','job_id','hours_before','reason','voided_at','voided_by','void_note'],'users, cleaner_jobs'],
+  ['cleaner_presence_logs','Every location ping during a job, with distance to the property and whether it was inside the geofence.',['cleaner_id','job_id','property_id','latitude','longitude','accuracy_meters','distance_to_property_meters','inside_geofence','recorded_at'],'users, cleaner_jobs, properties'],
+  ['cleaner_live_status','Where each cleaner is right now on an active job, so hosts see live progress.',['cleaner_id','active_job_id','property_id','inside_geofence','arrived_at','last_ping_at'],'users, cleaner_jobs'],
+  ['cleaner_time_off','Days a cleaner is unavailable, so they aren\'t offered jobs.',['id','cleaner_id','start_date','end_date','reason'],'users']]],
+ ['Places','Properties and their setup',[
+  ['properties','Each home, rental or business, with its location, access notes and calendar feed.',['id','host_id','name','address','region','latitude','longitude','ical_url','last_sync_status','entry_instructions'],'users, bookings, property_checklist_templates'],
+  ['property_checklist_templates','The checklist a property expects, copied onto each job.',['id','property_id','title','category','is_required','requires_photo','applies_to_scope'],'properties, cleaner_job_checklist_items'],
+  ['service_zones','Where cleaning is offered, in English and Spanish, by ZIP code.',['id','market','key','name_en','name_es','zip_codes','active'],'properties, users']]],
+ ['Work','Bookings become jobs',[
+  ['bookings','The stay or request a host pays for: dates, quote, payment status and how the money splits.',['id','property_id','check_in','check_out','status','payment_status','quote_amount','stripe_payment_intent_id','cleaner_payout_amount','platform_revenue_amount'],'properties, cleaner_jobs, payments'],
+  ['cleaner_jobs','The cleaning itself: who was offered it, who accepted, every timestamp and the payout state.',['id','booking_id','assigned_cleaner_id','status','payout_amount','payout_state','offered_at','offer_expires_at','accepted_at','en_route_at','arrived_at'],'bookings, job_events, job_photos, payout_logs'],
+  ['job_events','An append-only history of every change to a job and who made it.',['id','job_id','event_type','actor','actor_id','metadata','created_at'],'cleaner_jobs'],
+  ['job_photos','Before and after photos per room, stored in R2, which a host can flag.',['id','job_id','cleaner_id','type','category','url','flagged_by_host_at'],'cleaner_jobs'],
+  ['job_cleaner_reviews','The host\'s rating of the cleaner, and whether to ask for them again or block them.',['id','job_id','cleaner_id','author_user_id','stars','words','ask_again','block_cleaner'],'cleaner_jobs, users']]],
+ ['Dispatch','Who gets offered what',[
+  ['dispatch_score_logs','Every score the engine computed, so any offer can be explained afterwards.',['job_id','cleaner_id','attempt_number','final_score','reliability_score','acceptance_score','distance_score','workload_score','rank','selected'],'cleaner_jobs, users'],
+  ['job_declines','Who passed on a job, so it isn\'t offered to them again.',['id','job_id','cleaner_id','declined_at'],'cleaner_jobs'],
+  ['cleaner_availability','When each cleaner can work, checked before offering.',['id','cleaner_id','weekday','start_time','end_time'],'users'],
+  ['cleaner_locations','Recent location used for ETAs and distance.',['id','cleaner_id','lat','lng','updated_at'],'users']]],
+ ['Money','Every dollar traced',[
+  ['payments','Each charge or refund, tied to the job and the person paying.',['id','user_id','job_id','type','amount','status','stripe_session_id','paid_at'],'cleaner_jobs, ledger_transactions'],
+  ['ledger_transactions','One row per money movement, both directions, with Stripe as the source of truth.',['type','direction','account','amount','currency','status','reference','job_id','booking_id'],'payments, payout_logs, cleaner_jobs'],
+  ['payout_logs','Each payout to a cleaner, the platform fee and the Stripe transfer.',['id','job_id','cleaner_id','amount_cents','platform_fee_cents','cleaner_payout_cents','stripe_transfer_id','status'],'cleaner_jobs, ledger_transactions'],
+  ['webhook_events','Incoming Stripe events, stored so each is processed exactly once.',['event_id','event_type','processed','processing_started_at','processed_at'],'payments']]],
+ ['Operations','Alerts, logs and automation',[
+  ['alerts','Ops alerts with severity, de-duplication, acknowledgement, snooze and resolution.',['id','rule','dedupe_key','severity','status','job_id','acked_at','snoozed_until','resolved_at'],'cleaner_jobs, bookings'],
+  ['automation_events','Background work with retries, so nothing fails silently.',['id','event_type','entity_type','entity_id','attempts','next_attempt_at','last_error','failed_at'],'alerts'],
+  ['activity_logs','Who did what to whom, across the admin and the app.',['id','user_id','target_user_id','role_scope','type','message','metadata'],'users'],
+  ['sms_logs','Every text sent, for delivery checks and compliance.',['id','to_phone','message','event_type','status','message_sid','error_message'],'users']]]
+];
+$('erd').innerHTML=groups.map((g,gi)=>`<div class="grp"><h4>${esc(g[0])}<span>${esc(g[1])}</span></h4><div class="tbl">${g[2].map((t,ti)=>`<button type="button" data-g="${gi}" data-t="${ti}" aria-pressed="false">${esc(t[0])}</button>`).join('')}</div></div>`).join('');
+function showT(gi,ti){const t=groups[gi][2][ti];document.querySelectorAll('#erd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==gi&&b.dataset.t==ti));
+ $('tdetail').innerHTML=`<div><h4><code>${esc(t[0])}</code></h4><p style="margin:0 0 8px">${esc(t[1])}</p><p class="note" style="margin:0">Connects to ${esc(t[3])}</p></div><div><h4>Key columns</h4><div class="cols">${t[2].map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`;}
+$('erd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(+b.dataset.g,+b.dataset.t);});
+showT(3,1);
+
+const W={reliability:.25,acceptance:.20,fairness:.20,workload:.15,responseSpeed:.10,distance:.10};
+const L={reliability:'Reliability',acceptance:'Acceptance',fairness:'Fairness',workload:'Workload',responseSpeed:'Response speed',distance:'Distance'};
+$('weights').innerHTML=Object.keys(W).map(k=>`<div class="bar"><span>${L[k]}</span><i style="width:${W[k]*400}%"></i><b>${Math.round(W[k]*100)}%</b></div>`).join('');
+const cands=[{n:'Cleaner A',v:{reliability:90,acceptance:85,fairness:40,workload:50,responseSpeed:80,distance:70}},{n:'Cleaner B',v:{reliability:75,acceptance:70,fairness:80,workload:80,responseSpeed:60,distance:85}},{n:'Cleaner C',v:{reliability:60,acceptance:60,fairness:90,workload:90,responseSpeed:50,distance:40}}];
+$('sliders').innerHTML=Object.keys(W).map(k=>`<label for="s-${k}"><span>${L[k]}</span><input type="range" id="s-${k}" data-k="${k}" min="0" max="100" value="${cands[2].v[k]}"><b id="o-${k}">${cands[2].v[k]}</b></label>`).join('');
+function rank(){const r=cands.map(c=>({n:c.n,s:Object.keys(W).reduce((a,k)=>a+W[k]*c.v[k],0)})).sort((a,b)=>b.s-a.s);
+ $('rank').innerHTML=r.map((c,i)=>`<div class="${i===0?'top':''}"><span>${i+1}. ${esc(c.n)}${i===0?' gets the first offer':''}</span><em>${c.s.toFixed(1)}</em></div>`).join('');}
+$('sliders').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;cands[2].v[k]=+e.target.value;$('o-'+k).textContent=e.target.value;rank();});
+rank();
+}
+</script>
+</body>
+</html>
