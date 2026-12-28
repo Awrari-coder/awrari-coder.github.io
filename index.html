@@ -144,6 +144,78 @@ section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--rule)}
 <section id="log"><div class="wrap">
   <div class="head"><h2>Engineering log</h2><p class="lead">Production problems I traced and fixed. The rule I work by: don't patch the screen that shows the bug. Find where the bad data is created and fix it there, so every screen that reads it is fixed at once.</p></div>
   <div class="log" id="loglist"></div>
+
+<style>
+.code{margin-top:clamp(40px,5vw,64px)}
+.code h3{font-size:26px;margin-bottom:8px}
+.code>p{color:var(--mute)}
+.snip{margin:24px 0 0}
+.snip figcaption{margin:0 0 8px;color:var(--ink);font-size:16px}
+.snip figcaption code{color:var(--mute)}
+.snip pre{margin:0;background:#13252a;color:#dce9e5;border-radius:8px;padding:18px 20px;overflow-x:auto;font:13px/1.6 var(--mono);tab-size:2}
+.snip pre .c{color:#8fb3a9}
+</style>
+<div class="code">
+  <h3>From the codebase</h3>
+  <p>Two short excerpts from CleanstayHQ's real TypeScript, shared without any secrets. The first is the fix behind the phantom bookings. The second is the dispatch scoring.</p>
+  <figure class="snip"><figcaption>Calendar sync: blocks are never bookings <code>server/services/icalService.ts</code></figcaption><pre><code>type IcalEventClassification =
+  | { kind: &quot;reservation&quot; }
+  | { kind: &quot;blocked&quot;; reason: string }
+  | { kind: &quot;invalid&quot;; reason: string };
+
+function classifyIcalEvent(ev: any): IcalEventClassification {
+  const uid: string = (ev.uid as string) || &quot;&quot;;
+  if (uid.startsWith(&quot;CLOSED-&quot;) || uid.startsWith(&quot;UnavailableDate-&quot;)) {
+    return { kind: &quot;blocked&quot;, reason: `UID prefix indicates blocked/closed date (uid=${uid})` };
+  }
+
+  <span class="c">// Airbnb availability blocks carry a normal UID but a telltale SUMMARY like</span>
+  <span class="c">// &quot;Airbnb (Not available)&quot;. These are blocked-off dates, NOT reservations —</span>
+  <span class="c">// treating them as bookings creates phantom year-long stays that get charged</span>
+  <span class="c">// and dispatched. Real Airbnb reservations use SUMMARY &quot;Reserved&quot;.</span>
+  const summary: string = ((ev.summary as string) || &quot;&quot;).trim();
+  if (/not available|unavailable|\bblocked\b/i.test(summary)) {
+    return { kind: &quot;blocked&quot;, reason: `SUMMARY indicates availability block (summary=&quot;${summary}&quot;)` };
+  }
+
+  <span class="c">// Third-party feed data is untrusted: reject garbage dates before they</span>
+  <span class="c">// reach bookings and cleaner_jobs.</span>
+  const durationMs = end.getTime() - start.getTime();
+  const MAX_STAY_MS = 60 * 24 * 60 * 60 * 1000; <span class="c">// 60 days</span>
+  if (durationMs &lt;= 0) {
+    return { kind: &quot;invalid&quot;, reason: &quot;DTEND is not after DTSTART&quot; };
+  }
+  if (durationMs &gt; MAX_STAY_MS) {
+    return { kind: &quot;invalid&quot;, reason: &quot;Implausible stay duration (max 60 days)&quot; };
+  }
+  <span class="c">// ...</span>
+  return { kind: &quot;reservation&quot; };
+}</code></pre></figure>
+  <figure class="snip"><figcaption>Dispatch scoring weights and two of the signals <code>server/services/cleanerRankingService.ts</code></figcaption><pre><code>export const DISPATCH_SCORE_WEIGHTS = {
+  reliability: 0.25,
+  acceptance: 0.20,
+  responseSpeed: 0.10,
+  workload: 0.15,
+  fairness: 0.20,
+  distance: 0.10,
+};
+
+<span class="c">// Every signal is normalized to 0–100 before weighting.</span>
+function normalizeDistance(distanceMiles: number | null, serviceRadius: number): number {
+  if (distanceMiles === null) return 50;          <span class="c">// unknown location: neutral</span>
+  if (distanceMiles &lt;= 1) return 100;
+  if (distanceMiles &gt;= serviceRadius) return 0;
+  return Math.round(100 * (1 - distanceMiles / serviceRadius));
+}
+
+<span class="c">// Fairness: cleaners below their peers&#x27; recent job count score higher,</span>
+<span class="c">// so work spreads out instead of piling on the same person.</span>
+function normalizeFairness(recentJobs: number, peerAverage: number): number {
+  if (peerAverage &lt;= 0) return 50;
+  const gap = peerAverage - recentJobs;
+  return Math.max(0, Math.min(100, Math.round(50 + gap * 15)));
+}</code></pre></figure>
+</div>
 </div></section>
 
 <style>
